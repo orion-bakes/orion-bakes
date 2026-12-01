@@ -27,13 +27,9 @@ bakes.service (小饼)
 <details open>
 <summary><code>orion@cluster:~$ clusterctl topology</code></summary>
 
-### 一、集群拓扑与核心设定
 
-为了让“硬核运维感”经得起推敲，连网段都可以藏进巧思（采用合法私有网段 `10.5.20.0/24`）：
-
-| 集群组件 | 对应身份 | 网络标识 / 进程名 | 职责与运行状态 |
 | --- | --- | --- | --- |
-| **VIP（虚拟漂移 IP）** | 你们的共同小家 | `10.5.20.1`（`home.local`） | 对外统一入口，无论谁在忙，家永远在线 |
+| **VIP（虚拟漂移 IP）** | 你们的共同小家 | `10.5.20.1`（`home.local`） | 无论谁在忙，家永远在线 |
 | **Node-01（主/备节点）** | Orion | `node-orion`（`10.5.20.11`） | 负责代码编译、Bug 修复 |
 | **Node-02（主/备节点）** | WuPing| `node-wuping`（`10.5.20.12`） | 集群最高仲裁者（Quorum）、快乐负载均衡器 |
 | **Core Daemon（核心守护进程）** | 小饼 | `bakes.service`（`PID 1`） | 有状态核心服务，动态漂移在 `orion` 与 `wuping` 之间吸取摸摸与零食 |
@@ -43,9 +39,7 @@ bakes.service (小饼)
 <details open>
 <summary><code>orion@cluster:~$ cat /etc/keepalived/keepalived.conf</code></summary>
 
-### 4. 双机热备与日常分工配置
 
-用真实的高可用配置文件写出日常分工与权重优先级：
 
 ```nginx
 vrrp_instance VI_FAMILY {
