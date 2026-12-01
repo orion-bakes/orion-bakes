@@ -1,73 +1,47 @@
 ![Cluster Banner](./banner.svg)
 
->（`node-orion` & `node-wuping`） 双机节点，always online
->  `bakes.service` 小饼守护服务器！！！
+> `node-orion` & `node-wuping` always online
+> `bakes.service` 小饼守护服务器
 
-## <code>orion@cluster:~$</code> ./introduce.sh
+## `orion@cluster:~$` ./introduce.sh
 
 <details open>
 <summary><code>orion@cluster:~$ whoami</code></summary>
 
 ```text
-node-orion  (Orion · Node-01)
+node-orion (Orion · Node-01)
   职责: 代码编译 · Bug 修复
-  状态: ACTIVE (running) 
+  状态: ACTIVE (running)
 
 node-wuping (WuPing · Node-02)
-  职责: 集群最高仲裁者 (Quorum)
-  状态: MASTER —— priority 200
+  职责: Quorum
+  状态: MASTER — priority 200
 
 bakes.service (小饼)
-  职责: 有状态核心服务，动态漂移于两节点之间吸取摸摸与零食
-  状态: PID 1 —— 优先级最高，Daemon!
+  职责: 动态漂移于两节点之间吸取摸摸
+  状态: PID 1 — Daemon
 ```
-
-</details>
-
-<details open>
-<summary><code>orion@cluster:~$ clusterctl topology</code></summary>
-
-
-| --- | --- | --- | --- |
-| **VIP（虚拟漂移 IP）** | 你们的共同小家 | `10.5.20.1`（`home.local`） | 无论谁在忙，家永远在线 |
-| **Node-01（主/备节点）** | Orion | `node-orion`（`10.5.20.11`） | 负责代码编译、Bug 修复 |
-| **Node-02（主/备节点）** | WuPing| `node-wuping`（`10.5.20.12`） | 集群最高仲裁者（Quorum）、快乐负载均衡器 |
-| **Core Daemon（核心守护进程）** | 小饼 | `bakes.service`（`PID 1`） | 有状态核心服务，动态漂移在 `orion` 与 `wuping` 之间吸取摸摸与零食 |
-
 </details>
 
 <details open>
 <summary><code>orion@cluster:~$ cat /etc/keepalived/keepalived.conf</code></summary>
 
-
-
 ```nginx
 vrrp_instance VI_FAMILY {
-    state BACKUP              # 永远尊重 node-wuping 的最高决策权
+    state BACKUP                # 永远尊重 node-wuping 的最高决策权
     interface eth0
     virtual_router_id 52
-    priority 100              # node-wuping priority = 200 (MASTER)
+    priority 100                # node-wuping priority = 200 (MASTER)
     advert_int 1
 
     virtual_ipaddress {
-        10.5.20.1/24          # 共同的小家 VIP
+        10.5.20.1/24            # 共同的小家 VIP
     }
 
     track_script {
-        check_bakes_happiness # 定时检查小饼是否吃饱开心
-        check_dinner_menu     # 每日晚餐负载均衡调度
+        check_bakes_happiness   # 定时检查小饼是否吃饱开心
+        check_dinner_menu       # 每日晚餐负载均衡调度
     }
 }
 ```
-
 </details>
-
----
-
-<div align="center">
-
-<code>orion@cluster:~$</code> <b>sudo shutdown -h now</b>
-
-`shutdown: Operation denied —— 本集群 7×24 永不掉线 💞`
-
-</div>
