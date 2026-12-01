@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="orion@cluster 双节点高可用集群终端横幅">
+  <title>orion@cluster — dual-node HA cluster</title>
+
+  <style>
+    .mono { font-family: 'Cascadia Code','Consolas','SFMono-Regular',Menlo,'Liberation Mono','Courier New',monospace; }
+
+    /* 整个终端内容 9 秒一轮:打字 -> 输出 -> 渐隐重来 */
+    .scene { animation: scene 9s linear infinite; }
+    @keyframes scene { 0% {opacity:1} 91% {opacity:1} 96% {opacity:0} 100% {opacity:0} }
+
+    /* 打字机效果:用 clipPath 里矩形宽度逐字符展开 */
+    .tw1 { animation: tw1 9s steps(48,end) infinite; }
+    @keyframes tw1 { 0%,6% {width:0px} 30%,100% {width:400px} }
+
+    /* 命令输出在打字结束后淡入 */
+    .out1 { animation: out1 9s linear infinite; }
+    @keyframes out1 { 0%,30% {opacity:0} 34%,95% {opacity:1} 100% {opacity:0} }
+
+    /* 下一条提示符稍后出现 */
+    .p2 { animation: p2 9s linear infinite; }
+    @keyframes p2 { 0%,32% {opacity:0} 36%,95% {opacity:1} 100% {opacity:0} }
+
+    /* 光标闪烁 */
+    .cur { animation: blink 1.05s steps(1,end) infinite; }
+    @keyframes blink { 0%,50% {fill-opacity:1} 50.01%,100% {fill-opacity:0} }
+
+    /* 状态灯呼吸脉冲 */
+    .led { animation: pulse 1.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .d2 { animation-delay: .4s; }
+    .d3 { animation-delay: .8s; }
+    .d4 { animation-delay: 1.2s; }
+    @keyframes pulse { from {opacity:.35; transform:scale(.8)} to {opacity:1; transform:scale(1.15)} }
+
+    /* 尊重系统"减少动态效果"设置:退化为静态完整画面 */
+    @media (prefers-reduced-motion: reduce) {
+      .scene,.tw1,.out1,.p2,.cur,.led { animation: none; }
+    }
+  </style>
+
+  <!-- 窗口外壳 -->
+  <rect x="1" y="1" width="878" height="298" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- 标题栏 -->
+  <rect x="1" y="1" width="878" height="34" rx="12" fill="#161b22"/>
+  <rect x="1" y="26" width="878" height="9" fill="#161b22"/>
+  <line x1="1" y1="35.5" x2="879" y2="35.5" stroke="#21262d" stroke-width="1"/>
+  <circle cx="28" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="18" r="6" fill="#27c93f"/>
+  <text class="mono" x="440" y="23" text-anchor="middle" font-size="12" fill="#8b949e">orion@cluster: ~</text>
+  <text class="mono" x="854" y="23" text-anchor="end" font-size="11" fill="#3fb950">uptime: ∞</text>
+
+  <defs>
+    <clipPath id="tw"><rect class="tw1" x="70" y="54" width="400" height="20"/></clipPath>
+  </defs>
+
+  <!-- 终端内容(循环播放) -->
+  <g class="scene">
+    <!-- 正在敲入的命令 -->
+    <g clip-path="url(#tw)">
+      <text class="mono" x="70" y="68" font-size="13"><tspan fill="#3fb950" font-weight="bold">orion@cluster</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">systemctl status bakes.service</tspan></text>
+    </g>
+
+    <!-- 命令输出 -->
+    <g class="out1">
+      <text class="mono" x="70" y="96" font-size="13"><tspan fill="#3fb950" font-weight="bold">●</tspan><tspan fill="#e6edf3"> bakes.service - Core Daemon </tspan><tspan fill="#f778ba">(小饼)</tspan></text>
+      <text class="mono" x="94" y="118" font-size="13"><tspan fill="#8b949e">Active: </tspan><tspan fill="#3fb950" font-weight="bold">active (running)</tspan><tspan fill="#8b949e"> · PID: 1 · uptime: ∞</tspan></text>
+      <text class="mono" x="94" y="140" font-size="13"><tspan fill="#8b949e">Nodes: </tspan><tspan fill="#58a6ff">node-orion</tspan><tspan fill="#8b949e"> 10.5.20.11 </tspan><tspan fill="#3fb950">⇄</tspan><tspan fill="#a371f7"> node-wuping</tspan><tspan fill="#8b949e"> 10.5.20.12</tspan></text>
+      <text class="mono" x="94" y="162" font-size="13"><tspan fill="#8b949e">VIP: </tspan><tspan fill="#3fb950">10.5.20.1</tspan><tspan fill="#8b949e"> (home.local) — 无论谁在忙，家永远在线</tspan></text>
+    </g>
+
+    <!-- 下一条命令提示符(光标闪烁) -->
+    <g class="p2">
+      <text class="mono" x="70" y="196" font-size="13"><tspan fill="#3fb950" font-weight="bold">orion@cluster</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#8b949e">$ </tspan><tspan class="cur" fill="#e6edf3">█</tspan></text>
+    </g>
+  </g>
+
+  <!-- 集群状态灯条(常驻,呼吸脉冲) -->
+  <g>
+    <rect x="24" y="214" width="200" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle class="led" cx="40" cy="229" r="5" fill="#3fb950"/>
+    <text class="mono" x="54" y="233" font-size="12"><tspan fill="#8b949e">VIP </tspan><tspan fill="#3fb950">10.5.20.1</tspan><tspan fill="#8b949e"> · </tspan><tspan fill="#3fb950">ONLINE</tspan></text>
+
+    <rect x="234" y="214" width="180" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle class="led d2" cx="250" cy="229" r="5" fill="#d29922"/>
+    <text class="mono" x="264" y="233" font-size="12"><tspan fill="#58a6ff">node-orion</tspan><tspan fill="#8b949e"> · </tspan><tspan fill="#d29922">BACKUP</tspan></text>
+
+    <rect x="424" y="214" width="190" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle class="led d3" cx="440" cy="229" r="5" fill="#a371f7"/>
+    <text class="mono" x="454" y="233" font-size="12"><tspan fill="#a371f7">node-wuping</tspan><tspan fill="#8b949e"> · </tspan><tspan fill="#3fb950">MASTER</tspan></text>
+
+    <rect x="624" y="214" width="140" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
+    <circle class="led d4" cx="640" cy="229" r="5" fill="#f778ba"/>
+    <text class="mono" x="654" y="233" font-size="12"><tspan fill="#f778ba">bakes</tspan><tspan fill="#8b949e"> · PID 1</tspan></text>
+  </g>
+
+  <text class="mono" x="440" y="276" text-anchor="middle" font-size="12" fill="#6e7681">— route 1 · dual-node HA cluster · 永不掉线 —</text>
+</svg>
