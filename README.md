@@ -1,8 +1,7 @@
 ![Cluster Banner](./banner.svg)
 
-> **Route 1 · 双节点高可用集群（硬核运维浪漫风）**
-> 把我和 WuPing 设定为永不掉线的双机热备节点（`node-orion` & `node-wuping`），
-> 小饼则是服务器上最核心的守护进程 `bakes.service`。
+>（`node-orion` & `node-wuping`） 双机节点，always online
+>  `bakes.service` 小饼守护服务器！！！
 
 ## <code>orion@cluster:~$</code> ./introduce.sh
 
@@ -11,16 +10,16 @@
 
 ```text
 node-orion  (Orion · Node-01)
-  职责: 代码编译 · Bug 修复 · 定时投喂任务调度
-  状态: ACTIVE (running) —— 永不掉线
+  职责: 代码编译 · Bug 修复
+  状态: ACTIVE (running) 
 
 node-wuping (WuPing · Node-02)
-  职责: 集群最高仲裁者 (Quorum) · 快乐负载均衡器
-  状态: MASTER —— priority 200，最高决策权归她
+  职责: 集群最高仲裁者 (Quorum)
+  状态: MASTER —— priority 200
 
-bakes.service (小饼 · 核心守护进程)
+bakes.service (小饼)
   职责: 有状态核心服务，动态漂移于两节点之间吸取摸摸与零食
-  状态: PID 1 —— 优先级最高，谁都 kill 不掉
+  状态: PID 1 —— 优先级最高，Daemon!
 ```
 
 </details>
@@ -35,9 +34,9 @@ bakes.service (小饼 · 核心守护进程)
 | 集群组件 | 对应身份 | 网络标识 / 进程名 | 职责与运行状态 |
 | --- | --- | --- | --- |
 | **VIP（虚拟漂移 IP）** | 你们的共同小家 | `10.5.20.1`（`home.local`） | 对外统一入口，无论谁在忙，家永远在线 |
-| **Node-01（主/备节点）** | Orion（你） | `node-orion`（`10.5.20.11`） | 负责代码编译、Bug 修复、定时投喂任务调度 |
-| **Node-02（主/备节点）** | WuPing（女朋友） | `node-wuping`（`10.5.20.12`） | 集群最高仲裁者（Quorum）、快乐负载均衡器 |
-| **Core Daemon（核心守护进程）** | 小饼（宠物） | `bakes.service`（`PID 1`） | 有状态核心服务，动态漂移在 `orion` 与 `wuping` 之间吸取摸摸与零食 |
+| **Node-01（主/备节点）** | Orion | `node-orion`（`10.5.20.11`） | 负责代码编译、Bug 修复 |
+| **Node-02（主/备节点）** | WuPing| `node-wuping`（`10.5.20.12`） | 集群最高仲裁者（Quorum）、快乐负载均衡器 |
+| **Core Daemon（核心守护进程）** | 小饼 | `bakes.service`（`PID 1`） | 有状态核心服务，动态漂移在 `orion` 与 `wuping` 之间吸取摸摸与零食 |
 
 </details>
 
